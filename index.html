@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ドラえもん Generative Agents</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ========== ヘッダー ========== -->
+  <div id="header">
+    <h1>ドラえもん Generative Agents</h1>
+    <div id="clock-box">
+      <div id="clock-time">06:00</div>
+      <div id="clock-day">1日目 月曜日</div>
+    </div>
+  </div>
+
+  <!-- ========== メインエリア ========== -->
+  <div id="main-area">
+
+    <!-- マップキャンバス領域 -->
+    <div id="map-wrapper">
+      <canvas id="map-canvas"></canvas>
+      <!-- 吹き出しはキャンバスの上に重ねる -->
+      <div id="bubbles-layer"></div>
+    </div>
+
+    <!-- サイドバー -->
+    <div id="sidebar">
+
+      <!-- コントロールパネル -->
+      <div class="panel" id="control-panel">
+        <h3>コントロール</h3>
+        <div id="ctrl-buttons">
+          <button id="btn-start">▶ 開始</button>
+          <button id="btn-pause" disabled>⏸ 停止</button>
+          <button id="btn-reset">↺ リセット</button>
+        </div>
+        <div id="speed-control">
+          <label>速度倍率:
+            <select id="speed-select">
+              <option value="1">×1（24倍速）</option>
+              <option value="2">×2（48倍速）</option>
+              <option value="0.5">×0.5（12倍速）</option>
+            </select>
+          </label>
+        </div>
+        <!-- スプライト位置調整（デバッグ用） -->
+        <div id="debug-toggle">
+          <label><input type="checkbox" id="chk-debug"> スプライトデバッグ表示</label>
+        </div>
+      </div>
+
+      <!-- LLM設定パネル -->
+      <div class="panel" id="llm-panel">
+        <h3>LLM 設定</h3>
+        <label>プロバイダー:
+          <select id="llm-provider">
+            <option value="ollama">Ollama（ローカル）</option>  <!-- デフォルト -->
+            <option value="gemini">Google Gemini</option>
+            <option value="chatgpt">OpenAI ChatGPT</option>
+          </select>
+        </label>
+
+        <!-- Ollama設定 -->
+        <div id="ollama-settings" class="llm-section">
+          <label>URL: <input type="text" id="ollama-url" value="http://localhost:11434"></label>
+          <label>モデル: <input type="text" id="ollama-model" value="gemma4:e4b"></label>
+          <label style="color:#aaa;font-size:0.75rem">Embeddingモデル:
+            <input type="text" id="ollama-embed-model" value="nomic-embed-text"
+              title="ollama pull nomic-embed-text が必要。空欄でキーワード照合にフォールバック">
+          </label>
+        </div>
+
+        <!-- Gemini設定 -->
+        <div id="gemini-settings" class="llm-section" style="display:none">
+          <label>APIキー: <input type="password" id="gemini-key" placeholder="AIza..."></label>
+          <label>モデル: <input type="text" id="gemini-model" value="gemini-1.5-flash"></label>
+        </div>
+
+        <!-- ChatGPT設定 -->
+        <div id="chatgpt-settings" class="llm-section" style="display:none">
+          <label>APIキー: <input type="password" id="chatgpt-key" placeholder="sk-..."></label>
+          <label>モデル: <input type="text" id="chatgpt-model" value="gpt-4o-mini"></label>
+        </div>
+
+        <button id="btn-test-llm">LLM 接続テスト</button>
+        <div id="llm-status">未接続</div>
+      </div>
+
+      <!-- エージェント状態パネル -->
+      <div class="panel" id="agents-panel">
+        <h3>エージェント状態</h3>
+        <div id="agent-cards"></div>
+      </div>
+
+      <!-- 記憶パネル -->
+      <div class="panel" id="memory-panel">
+        <h3>記憶ビューア
+          <select id="memory-agent-select" style="float:right;font-size:0.75rem;
+            background:#0f3460;color:#e0e0e0;border:1px solid #00b4d8;border-radius:3px;">
+            <option value="nobita">のび太</option>
+            <option value="shizuka">しずか</option>
+            <option value="suneo">スネ夫</option>
+            <option value="jaian">ジャイアン</option>
+          </select>
+        </h3>
+        <div id="memory-list"></div>
+      </div>
+
+      <!-- 会話ログパネル -->
+      <div class="panel" id="conv-log-panel">
+        <h3>会話ログ
+          <span style="float:right;display:flex;gap:4px">
+            <button class="conv-log-btn" onclick="downloadConvLog()">💾 保存</button>
+            <button class="conv-log-btn" onclick="clearConvLog()">🗑 クリア</button>
+          </span>
+        </h3>
+        <div id="conv-log-content"></div>
+      </div>
+
+      <!-- ログパネル -->
+      <div class="panel" id="log-panel">
+        <h3>ログ</h3>
+        <div id="log-content"></div>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /main-area -->
+
+</div><!-- /app -->
+
+<!-- ========== スクリプト読み込み ========== -->
+<script src="js/config.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/pathfinding.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>

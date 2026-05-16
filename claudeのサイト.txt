@@ -1,0 +1,43 @@
+寝てる間にお金を生み出すGitHubリポジトリ10選：
+
+1. AutoHedge
+4つのAIエージェントが連携して市場分析→売買まで自動実行するヘッジファンド構築ツール。Solanaに対応。
+https://github.com/The-Swarm-Corporation/AutoHedge
+
+2. Vibe-Trading
+「この銘柄を◯◯のタイミングで買って」と話すだけでAIが戦略作成からバックテストまで実行。22種のMCPツール搭載。
+https://github.com/HKUDS/Vibe-Trading
+
+3. Claude Ads
+Google・Meta・YouTube・TikTokなど7媒体の広告を250項目以上で自動監査するClaude Codeスキル。
+https://github.com/AgriciDaniel/claude-ads
+
+4. Toprank
+ChatGPT・Claude・Perplexity・GeminiでAI引用されやすい形にコンテンツを自動リライト。0〜100でスコア化。
+https://github.com/nowork-studio/toprank
+
+5. Fincept Terminal
+機関投資家グレードのオープンソース金融ターミナル。100以上のデータ連携元と37体のAIエージェントを搭載。個人・学術利用は無料。
+https://github.com/Fincept-Corporation/FinceptTerminal
+
+6. Agentic Inbox
+受信メールをAIが読んで返信草稿を自動作成。Cloudflare Workers上で自己ホストできる。
+https://github.com/cloudflare/agentic-inbox
+
+7. ClawRouter
+複数モデル利用時のAPI費用を最大92%カット。1ms以内に最適モデルへ自動振り分けするLLMルーター。
+https://github.com/BlockRunAI/ClawRouter
+
+8. Camofox Browser
+Cloudflareブロックやbot検出を回避するステルスブラウザ。Puppeteer・Playwrightの代替として差し込める。
+https://github.com/jo-inc/camofox-browser
+
+9. Open Higgsfield AI
+Veo・Kling・Seedance・Flux・Nano Bananaなど200以上のモデルを呼び出せるセルフホスト型の画像/動画生成スタジオ。
+https://github.com/Anil-matcha/Open-Generative-AI
+
+10. Hyperframes
+HeyGen製のオープンソース動画フレームワーク。HTML/CSS/JSを書くだけで動画をレンダリングできる。
+https://github.com/heygen-com/hyperframes
+
+保存して後で試して。

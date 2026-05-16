@@ -1,0 +1,13 @@
+ 解決手順
+
+  1. server.pyを起動する（ターミナルで）
+
+  cd E:\work\DraemonAgent
+  python server.py
+
+  2. ブラウザで以下のURLを開く
+
+  http://localhost:8080
+
+  index.html をダブルクリックで開くのではなく、必ず http://localhost:8080
+  でアクセスしてください。file://で開くとブラウザのセキュリティ制限でOllamaへの接続がブロックされます。

@@ -1,0 +1,378 @@
+/* ============================================================
+   style.css - ドラえもん Generative Agents スタイルシート
+   ============================================================ */
+
+/* --- リセット・基本 --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', 'Meiryo', sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+/* --- アプリ全体レイアウト --- */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* --- ヘッダー --- */
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #0f3460, #16213e);
+  padding: 8px 20px;
+  border-bottom: 2px solid #00b4d8;
+  flex-shrink: 0;
+}
+
+#header h1 {
+  font-size: 1.2rem;
+  color: #00b4d8;
+  text-shadow: 0 0 10px rgba(0,180,216,0.5);
+}
+
+/* --- 時計ボックス --- */
+#clock-box {
+  text-align: center;
+  background: #000;
+  border: 2px solid #00b4d8;
+  border-radius: 6px;
+  padding: 4px 14px;
+  min-width: 120px;
+}
+
+#clock-time {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #00ff88;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 8px rgba(0,255,136,0.8);
+  letter-spacing: 3px;
+}
+
+#clock-day {
+  font-size: 0.7rem;
+  color: #aaa;
+}
+
+/* --- メインエリア --- */
+#main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* --- マップラッパー --- */
+#map-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  background: #111;
+  border-right: 2px solid #00b4d8;
+  overflow: hidden;
+}
+
+#map-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* 吹き出しレイヤー（キャンバスに重ねる） */
+#bubbles-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* --- 吹き出し --- */
+.speech-bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  color: #222;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  max-width: 180px;
+  line-height: 1.4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  border: 1px solid #ccc;
+  pointer-events: none;
+  animation: bubble-in 0.2s ease-out;
+  z-index: 10;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 14px;
+  border: 8px solid transparent;
+  border-top-color: rgba(255,255,255,0.95);
+  border-bottom: none;
+}
+
+.speech-bubble .speaker-name {
+  font-weight: bold;
+  font-size: 0.7rem;
+  color: #0077b6;
+  margin-bottom: 2px;
+}
+
+.speech-bubble .speech-text {
+  word-break: break-all;
+}
+
+.speech-bubble.loading .speech-text::after {
+  content: '...';
+  animation: dots 1s infinite;
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: scale(0.8) translateY(4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes dots {
+  0%,20%  { content: '.'; }
+  40%     { content: '..'; }
+  60%,100%{ content: '...'; }
+}
+
+/* --- サイドバー --- */
+#sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #16213e;
+}
+
+/* スクロールバー */
+#sidebar::-webkit-scrollbar { width: 6px; }
+#sidebar::-webkit-scrollbar-track { background: #0f3460; }
+#sidebar::-webkit-scrollbar-thumb { background: #00b4d8; border-radius: 3px; }
+
+/* --- パネル共通 --- */
+.panel {
+  border-bottom: 1px solid #0f3460;
+  padding: 10px 12px;
+}
+
+.panel h3 {
+  font-size: 0.8rem;
+  color: #00b4d8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #0f3460;
+  padding-bottom: 4px;
+}
+
+/* --- コントロールボタン --- */
+#ctrl-buttons {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+button {
+  background: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #00b4d8;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover { background: #1a5276; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:active { background: #00b4d8; color: #000; }
+
+/* --- スピードコントロール --- */
+#speed-control { margin-bottom: 6px; }
+#speed-control label { font-size: 0.78rem; display: block; }
+#speed-control select {
+  margin-top: 2px;
+  background: #0f3460;
+  color: #e0e0e0;
+  border: 1px solid #00b4d8;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 0.78rem;
+  width: 100%;
+}
+
+/* デバッグトグル */
+#debug-toggle { font-size: 0.78rem; }
+#debug-toggle label { cursor: pointer; }
+
+/* --- LLMパネル --- */
+#llm-panel label {
+  display: block;
+  font-size: 0.78rem;
+  margin-bottom: 5px;
+}
+#llm-panel input, #llm-panel select {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  background: #0a1628;
+  color: #e0e0e0;
+  border: 1px solid #334;
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+}
+.llm-section { margin-bottom: 6px; }
+#btn-test-llm { width: 100%; margin-top: 6px; }
+#llm-status {
+  margin-top: 5px;
+  font-size: 0.75rem;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #0a1628;
+  border: 1px solid #334;
+}
+#llm-status.ok    { border-color: #00ff88; color: #00ff88; }
+#llm-status.error { border-color: #ff4444; color: #ff4444; }
+
+/* --- エージェントカード --- */
+.agent-card {
+  background: #0f3460;
+  border-radius: 5px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  border-left: 3px solid #00b4d8;
+  font-size: 0.75rem;
+}
+.agent-card .agent-name {
+  font-weight: bold;
+  font-size: 0.82rem;
+  color: #00b4d8;
+}
+.agent-card .agent-action {
+  color: #adf;
+  margin-top: 2px;
+}
+.agent-card .agent-dest {
+  color: #888;
+  font-size: 0.7rem;
+}
+
+/* --- ログパネル --- */
+#log-panel { flex: 1; }
+#log-content {
+  font-size: 0.72rem;
+  font-family: 'Courier New', monospace;
+  max-height: 250px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+#log-content::-webkit-scrollbar { width: 4px; }
+#log-content::-webkit-scrollbar-thumb { background: #00b4d8; }
+
+.log-entry { border-bottom: 1px solid #1a2a4a; padding: 2px 0; }
+.log-entry .log-time  { color: #00b4d8; }
+.log-entry .log-msg   { color: #ccc; }
+.log-entry.conv       { color: #ffd700; }
+.log-entry.error      { color: #ff4444; }
+
+/* --- 記憶パネル --- */
+#memory-list {
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.72rem;
+  font-family: 'Meiryo', sans-serif;
+}
+#memory-list::-webkit-scrollbar { width: 4px; }
+#memory-list::-webkit-scrollbar-thumb { background: #00b4d8; }
+
+.memory-entry {
+  border-left: 3px solid #334;
+  padding: 3px 6px;
+  margin-bottom: 3px;
+  background: #0a1628;
+  border-radius: 0 3px 3px 0;
+  line-height: 1.5;
+}
+.memory-entry.observation  { border-color: #888; }
+.memory-entry.action       { border-color: #00b4d8; }
+.memory-entry.conversation { border-color: #ffd700; }
+.memory-entry.reflection   { border-color: #ff69b4; }
+
+.memory-entry .mem-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.67rem;
+  color: #888;
+  margin-bottom: 1px;
+}
+.memory-entry .mem-time    { color: #00b4d8; }
+.memory-entry .mem-type    { font-weight: bold; }
+.memory-entry .mem-score   { color: #ffd700; }
+.memory-entry .mem-content { color: #ccc; }
+
+/* --- 会話ログパネル --- */
+#conv-log-content {
+  max-height: 260px;
+  overflow-y: auto;
+  font-size: 0.75rem;
+}
+#conv-log-content::-webkit-scrollbar { width: 4px; }
+#conv-log-content::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 2px; }
+
+.conv-log-btn {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid #555;
+  background: #0f3460;
+  color: #ccc;
+}
+.conv-log-btn:hover { background: #1a5276; }
+
+.conv-log-entry {
+  background: rgba(255, 215, 0, 0.04);
+  border: 1px solid rgba(255, 215, 0, 0.18);
+  border-radius: 4px;
+  padding: 5px 8px;
+  margin-bottom: 5px;
+}
+
+.conv-log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3px;
+}
+
+.conv-log-time {
+  color: #888;
+  font-size: 0.68rem;
+}
+
+.conv-log-pair {
+  color: #ffd700;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.conv-log-lines { line-height: 1.6; }
+
+.conv-line { color: #ccc; }
+
+.conv-speaker {
+  color: #00b4d8;
+  font-weight: bold;
+}
